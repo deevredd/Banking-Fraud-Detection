@@ -1,0 +1,26 @@
+project_name: banking_fraud_detection
+data:
+  # Update this to the exact name of the file you downloaded from Kaggle
+  raw_path: "data/raw/PS_20174392719_1491204439457_log.csv" 
+  processed_path: "data/processed/cleaned_transactions.csv"
+  # PaySim uses 'isFraud' (camelCase) instead of 'is_fraud'
+  target_column: "isFraud"
+  test_size: 0.2
+  random_state: 42
+
+features:
+  # These match the PaySim CSV headers
+  numerical: 
+    - "amount"
+    - "oldbalanceOrg"
+    - "newbalanceOrig"
+    - "oldbalanceDest"
+    - "newbalanceDest"
+    - "step" # 'step' represents time, useful for pattern detection
+  categorical: 
+    - "type"
+
+model:
+  n_estimators: 100
+  max_depth: 12
+  contamination: 0.001 # Real fraud is even rarer (~0.1%)
